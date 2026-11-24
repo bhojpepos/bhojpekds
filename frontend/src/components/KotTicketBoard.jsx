@@ -193,7 +193,7 @@ function KotTicket({ order, now, slaMin }) {
       {/* Header */}
       <div style={{ padding: "16px 18px 12px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 8 }}>
-          <span data-testid={`kot-number-${order.kot}`} style={{ fontFamily: "'Poppins', 'Albert Sans', sans-serif", fontSize: 18, fontWeight: 600, color: BLUE, whiteSpace: "nowrap" }}>KOT #{order.kot}</span>
+          <span data-testid={`kot-number-${order.kot}`} style={{ fontFamily: "'Albert Sans', sans-serif", fontSize: 18, fontWeight: 600, color: BLUE, whiteSpace: "nowrap" }}>KOT #{order.kot}</span>
           <span data-testid={`kot-type-${order.kot}`} style={{ padding: "3px 12px", borderRadius: 999, fontSize: 11.5, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase", color: typeColor, background: tint(typeColor, 0.12), border: `1px solid ${tint(typeColor, 0.3)}` }}>{type}</span>
           <span style={{ justifySelf: "end", fontSize: 16, fontWeight: 500, color: "#343A40", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>{order.refNo ? `Order #${order.refNo}` : ""}</span>
         </div>
