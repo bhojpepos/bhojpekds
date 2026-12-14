@@ -1,7 +1,7 @@
 {
   "name": "bhojpe-kds",
   "productName": "Bhojpe KDS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bhojpe Kitchen Display System",
   "author": "Bhojpe",
   "main": "main.cjs",
