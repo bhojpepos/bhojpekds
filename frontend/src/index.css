@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Archivo+Black&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo+Black&display=swap");
 
 /* "Kitchen Display System" wordmark — heavy slanted face to match the Bhojpe logo (2026-10-08). */
 .kds-wordmark {
   display: inline-block;
-  font-family: "Archivo Black", Albert Sans, sans-serif;
+  font-family: "Archivo Black", Inter, sans-serif;
   font-weight: 400;
   letter-spacing: -0.01em;
   transform: skewX(-9deg);
@@ -82,14 +82,14 @@
 
 body {
     margin: 0;
-    font-family: Albert Sans, sans-serif;
+    font-family: Inter, sans-serif;
     -webkit-font-smoothing: antialiased;
     background: var(--bhoj-bg);
     color: var(--bhoj-dark);
 }
 
 .font-head {
-    font-family: Albert Sans, sans-serif;
+    font-family: Inter, sans-serif;
 }
 
 @layer base {
@@ -153,7 +153,7 @@ body {
     font-size: calc(2.1rem * var(--k));
     line-height: 1.05;
     font-weight: 800;
-    font-family: Albert Sans, sans-serif;
+    font-family: Inter, sans-serif;
     letter-spacing: -0.02em;
 }
 .k-token-label {
@@ -171,7 +171,7 @@ body {
 .k-item-qty {
     font-size: calc(1.1rem * var(--k));
     font-weight: 800;
-    font-family: Albert Sans, sans-serif;
+    font-family: Inter, sans-serif;
     line-height: 1.1;
 }
 .k-item-name {
@@ -197,7 +197,7 @@ body {
     font-size: calc(1rem * var(--k));
     font-weight: 800;
     letter-spacing: 0;
-    font-family: Albert Sans, sans-serif;
+    font-family: Inter, sans-serif;
 }
 .k-col-count {
     font-size: calc(1rem * var(--k));
@@ -273,7 +273,7 @@ body {
 .k-kot-no {
     font-size: calc(1.1rem * var(--k));
     font-weight: 800;
-    font-family: Albert Sans, sans-serif;
+    font-family: Inter, sans-serif;
     letter-spacing: -0.01em;
 }
 .k-badge {
@@ -312,7 +312,7 @@ body {
     white-space: nowrap;
 }
 
-/* Bhojpe website rule (2026-11-01): text 18px+ at weight 600+ = Albert Sans heading */
+/* Bhojpe website rule (2026-11-01): text 18px+ at weight 600+ = Inter heading */
 :is(.text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl):is(.font-semibold, .font-bold, .font-extrabold, .font-black) {
-  font-family: "Albert Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
