@@ -12,7 +12,7 @@ const CHECK = "#228BE6";
 
 export const ORDER_TYPE_OPTIONS = [
   { id: "dine-in", label: "Dine In" },
-  { id: "takeaway", label: "Pick Up" },
+  { id: "takeaway", label: "Parcel" },
   { id: "delivery", label: "Delivery" },
   { id: "room-service", label: "Room Service" },
 ];

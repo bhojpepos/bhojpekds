@@ -15,9 +15,9 @@ import { light as BP } from '../theme/tokens'
 
 const TYPE_LABEL = {
   "dine-in": "Dine In",
-  takeaway: "Pick Up",
+  takeaway: "Parcel",
   delivery: "Delivery",
-  pickup: "Pick Up",
+  pickup: "Parcel",
   // Real order_type from billing (hotel_room_id-based QR orders) — see
   // RoomQrBrowserController::storeOrder(), relayed in via
   // App\Listeners\RelayOrderToKds.

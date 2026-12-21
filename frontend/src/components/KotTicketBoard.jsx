@@ -13,14 +13,14 @@ import { toast } from "sonner";
    the shown active KOTs). ── */
 
 const F = "'Inter', system-ui, sans-serif";
-const TYPE_KEY = { "dine-in": "Dine In", takeaway: "Pickup", pickup: "Pickup", delivery: "Delivery", "room-service": "Room Service" };
-const TYPE_COLOR = { "Dine In": "#F2B33D", Pickup: "#3D9BE9", Delivery: "#2E8B3A", "Room Service": "#7C5CC4" };
+const TYPE_KEY = { "dine-in": "Dine In", takeaway: "Parcel", pickup: "Parcel", delivery: "Delivery", "room-service": "Room Service" };
+const TYPE_COLOR = { "Dine In": "#F2B33D", Parcel: "#3D9BE9", Delivery: "#2E8B3A", "Room Service": "#7C5CC4" };
 const LIMIT_COLOR = "#F2662B";
 const LEGEND = [
   { id: "Delivery", label: "Delivery", color: TYPE_COLOR.Delivery },
   { id: "limit", label: "Limit Exceed", color: LIMIT_COLOR },
   { id: "Dine In", label: "Dine In", color: TYPE_COLOR["Dine In"] },
-  { id: "Pickup", label: "Pick Up", color: TYPE_COLOR.Pickup },
+  { id: "Parcel", label: "Parcel", color: TYPE_COLOR.Parcel },
   { id: "Room Service", label: "Room Service", color: TYPE_COLOR["Room Service"] },
 ];
 // Footer status filters — colours come from KDS Settings → Status colours
@@ -131,7 +131,7 @@ const shortStation = (s = "") => String(s).replace(/\s*kitchen\s*/i, " ").trim()
 //   footer = the old round icon buttons + status-colour main button
 // KDS uses no red: brand = blue.
 const BLUE = "#228BE6";
-const TYPE_PILL = { "Dine In": "#228BE6", Pickup: "#E67700", Delivery: "#E67700", "Room Service": "#7C5CC4" };
+const TYPE_PILL = { "Dine In": "#228BE6", Parcel: "#E67700", Delivery: "#E67700", "Room Service": "#7C5CC4" };
 const STATUS_PILL_LABEL = { new: "Pending", cooking: "Cooking", ready: "Food Ready" };
 const IcoChef = ({ size = 16 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /><path d="M6 17h12" /></svg>;
 const IcoCloche = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5a1.5 1.5 0 0 0-1.45 1.88A8.5 8.5 0 0 0 3.5 15h17a8.5 8.5 0 0 0-7.05-8.12A1.5 1.5 0 0 0 12 5ZM2 17a1 1 0 0 0 0 2h20a1 1 0 0 0 0-2H2Z" /></svg>;

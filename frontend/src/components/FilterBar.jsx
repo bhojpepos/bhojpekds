@@ -5,7 +5,7 @@ import { light as BP } from '../theme/tokens'
 const FILTERS = [
   { id: "all", label: "All" },
   { id: "dine-in", label: "Dine In" },
-  { id: "takeaway", label: "Pick Up" },
+  { id: "takeaway", label: "Parcel" },
   { id: "delivery", label: "Delivery" },
   { id: "delayed", label: "Delayed" },
   // Hotel guest QR orders (order_type='room_service' in billing) — lets one
