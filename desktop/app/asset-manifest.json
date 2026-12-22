@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/static/css/main.d13d0946.css",
-    "main.js": "/static/js/main.f10d2dfb.js",
+    "main.css": "/static/css/main.54e98514.css",
+    "main.js": "/static/js/main.2cc37044.js",
     "static/media/delivery-bike.png": "/static/media/delivery-bike.59719ac8fdfaa99a86d9.png",
     "index.html": "/index.html",
-    "main.d13d0946.css.map": "/static/css/main.d13d0946.css.map",
-    "main.f10d2dfb.js.map": "/static/js/main.f10d2dfb.js.map"
+    "main.54e98514.css.map": "/static/css/main.54e98514.css.map",
+    "main.2cc37044.js.map": "/static/js/main.2cc37044.js.map"
   },
   "entrypoints": [
-    "static/css/main.d13d0946.css",
-    "static/js/main.f10d2dfb.js"
+    "static/css/main.54e98514.css",
+    "static/js/main.2cc37044.js"
   ]
 }
