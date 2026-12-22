@@ -319,7 +319,7 @@ body {
 
 /* Bhojpe square system (2026-12-22, user: "shadow na ho, corner radius bilkul khtm kro all bhojpe system se") —
    no rounded corners, no drop shadows anywhere (inline styles too); true circles (avatars, dots, spinners) stay round. */
-:is(html, #a#a#a#a#a#a#a#a#a#a) *, :is(html, #a#a#a#a#a#a#a#a#a#a) *::before, :is(html, #a#a#a#a#a#a#a#a#a#a) *::after { border-radius: 0 !important; box-shadow: none !important; }
+:is(html, #a#a#a#a#a#a#a#a#a#a) *, :is(html, #a#a#a#a#a#a#a#a#a#a) *::before, :is(html, #a#a#a#a#a#a#a#a#a#a) *::after { border-radius: 2px !important; box-shadow: none !important; } /* 2px corners (2026-12-22, user: "corner 2 px kro sirf") */
 :is(html, #a#a#a#a#a#a#a#a#a#a) [style*="border-radius: 50%"], :is(html, #a#a#a#a#a#a#a#a#a#a) [style*="border-radius: 100%"],
 :is(html, #a#a#a#a#a#a#a#a#a#a) [class*="avatar"],
 :is(html, #a#a#a#a#a#a#a#a#a#a) [class*="spinner"], :is(html, #a#a#a#a#a#a#a#a#a#a) .animate-spin { border-radius: 50% !important; }
