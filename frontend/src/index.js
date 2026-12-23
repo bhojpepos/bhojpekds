@@ -8,6 +8,9 @@ import "@/index.css";
 import "@/lib/selectPopup.css";
 import "@/lib/selectPopup";
 import App from "@/App";
+import { startErrorReporter } from "@/lib/errorReporter";
+
+startErrorReporter();
 
 const queryClient = new QueryClient({
   defaultOptions: {

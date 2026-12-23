@@ -1,0 +1,8 @@
+{
+  "appId": "com.bhojpe.kds",
+  "appName": "Bhojpe KDS",
+  "webDir": "www",
+  "android": { "allowMixedContent": true },
+  "server": { "androidScheme": "https", "cleartext": true },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}

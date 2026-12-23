@@ -1,9 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo+Black&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap");
+/* 2026-12-23 (user: "Bhojpe ke har product par Poppins"): KDS text font = Poppins, bundled (works offline). */
+@font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins/Poppins-Regular.ttf') format('truetype'); font-weight: 100 400; font-display: block; }
+@font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins/Poppins-Medium.ttf') format('truetype'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins/Poppins-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins/Poppins-Bold.ttf') format('truetype'); font-weight: 700; font-display: block; }
+@font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins/Poppins-ExtraBold.ttf') format('truetype'); font-weight: 800 900; font-display: block; }
 
 /* "Kitchen Display System" wordmark — heavy slanted face to match the Bhojpe logo (2026-10-08). */
 .kds-wordmark {
   display: inline-block;
-  font-family: "Archivo Black", Inter, sans-serif;
+  font-family: "Archivo Black", Poppins, sans-serif;
   font-weight: 400;
   letter-spacing: -0.01em;
   transform: skewX(-9deg);
@@ -82,14 +88,15 @@
 
 body {
     margin: 0;
-    font-family: Inter, sans-serif;
+    font-family: 'Poppins', Inter, sans-serif;
+    font-size: 14px; /* common type scale 2026-12-23 (text 14); ticket sizes use rem × --k and are unchanged */
     -webkit-font-smoothing: antialiased;
     background: var(--bhoj-bg);
     color: var(--bhoj-dark);
 }
 
 .font-head {
-    font-family: Inter, sans-serif;
+    font-family: 'Poppins', Inter, sans-serif;
 }
 
 @layer base {
@@ -153,7 +160,7 @@ body {
     font-size: calc(2.1rem * var(--k));
     line-height: 1.05;
     font-weight: 800;
-    font-family: Inter, sans-serif;
+    font-family: 'Poppins', Inter, sans-serif;
     letter-spacing: -0.02em;
 }
 .k-token-label {
@@ -171,7 +178,7 @@ body {
 .k-item-qty {
     font-size: calc(1.1rem * var(--k));
     font-weight: 800;
-    font-family: Inter, sans-serif;
+    font-family: 'Poppins', Inter, sans-serif;
     line-height: 1.1;
 }
 .k-item-name {
@@ -197,7 +204,7 @@ body {
     font-size: calc(1rem * var(--k));
     font-weight: 800;
     letter-spacing: 0;
-    font-family: Inter, sans-serif;
+    font-family: 'Poppins', Inter, sans-serif;
 }
 .k-col-count {
     font-size: calc(1rem * var(--k));
@@ -273,7 +280,7 @@ body {
 .k-kot-no {
     font-size: calc(1.1rem * var(--k));
     font-weight: 800;
-    font-family: Inter, sans-serif;
+    font-family: 'Poppins', Inter, sans-serif;
     letter-spacing: -0.01em;
 }
 .k-badge {
@@ -314,7 +321,7 @@ body {
 
 /* Bhojpe website rule (2026-11-01): text 18px+ at weight 600+ = Inter heading */
 :is(.text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl):is(.font-semibold, .font-bold, .font-extrabold, .font-black) {
-  font-family: "Inter", sans-serif;
+  font-family: 'Poppins', "Inter", sans-serif;
 }
 
 /* Bhojpe square system (2026-12-22, user: "shadow na ho, corner radius bilkul khtm kro all bhojpe system se") —

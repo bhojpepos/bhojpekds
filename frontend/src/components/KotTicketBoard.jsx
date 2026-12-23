@@ -3,6 +3,7 @@ import { useKds, ageOf } from "@/state/kdsState";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { OrderHistoryDialog } from "@/components/Analytics";
 import { toast } from "sonner";
+import { Search, CircleCheckBig, Printer, Undo2, Flag, Repeat, History, X, ChevronDown, ChefHat, ConciergeBell, Ticket, Wifi, WifiOff } from "lucide-react";
 
 /* ── KOT board (2026-10-07) — Petpooja-KDS style ticket, same colours as
    Bhojpe POS Live View → KOT:
@@ -65,8 +66,8 @@ const tableLabel = (o) => {
   return letter ? `${letter}${m[2]}` : t;
 };
 
-const IcoSearch = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>;
-const IcoCheckCircle = ({ size = 26 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>;
+const IcoSearch = () => <Search size={14} color="#9ca3af" strokeWidth={2.2} />;
+const IcoCheckCircle = ({ size = 26 }) => <CircleCheckBig size={size} strokeWidth={2} />;
 const REJECT_REASONS = ["Item khatam", "Kitchen band", "Galat order", "Customer ne mana kiya"];
 
 // ✕ Reject confirm (2026-10-09) — orange, KDS uses no red.
@@ -105,13 +106,13 @@ function RejectDialog({ order, onClose, onDone }) {
   );
 }
 
-const IcoPrint = () => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 6 2 18 2 18 9" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg>;
-const IcoUndo = () => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-1" /></svg>;
-const IcoFlag = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></svg>;
-const IcoSwap = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>;
-const IcoHistory = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v5h5" /><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" /><path d="M12 7v5l4 2" /></svg>;
-const IcoClose = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>;
-const IcoChevron = ({ open }) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .15s" }}><polyline points="6 9 12 15 18 9" /></svg>;
+const IcoPrint = () => <Printer size={13} strokeWidth={1.8} />;
+const IcoUndo = () => <Undo2 size={13} strokeWidth={2} />;
+const IcoFlag = () => <Flag size={14} strokeWidth={2} />;
+const IcoSwap = () => <Repeat size={14} strokeWidth={2} />;
+const IcoHistory = () => <History size={14} strokeWidth={2} />;
+const IcoClose = () => <X size={15} strokeWidth={2.2} />;
+const IcoChevron = ({ open }) => <ChevronDown size={18} strokeWidth={2} style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .15s" }} />;
 
 
 const PRIORITY = {
@@ -133,8 +134,8 @@ const shortStation = (s = "") => String(s).replace(/\s*kitchen\s*/i, " ").trim()
 const BLUE = "#228BE6";
 const TYPE_PILL = { "Dine In": "#228BE6", Parcel: "#E67700", Delivery: "#E67700", "Room Service": "#7C5CC4" };
 const STATUS_PILL_LABEL = { new: "Pending", cooking: "Cooking", ready: "Food Ready" };
-const IcoChef = ({ size = 16 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /><path d="M6 17h12" /></svg>;
-const IcoCloche = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5a1.5 1.5 0 0 0-1.45 1.88A8.5 8.5 0 0 0 3.5 15h17a8.5 8.5 0 0 0-7.05-8.12A1.5 1.5 0 0 0 12 5ZM2 17a1 1 0 0 0 0 2h20a1 1 0 0 0 0-2H2Z" /></svg>;
+const IcoChef = ({ size = 16 }) => <ChefHat size={size} strokeWidth={1.8} />;
+const IcoCloche = () => <ConciergeBell size={18} strokeWidth={2} />;
 const fmtDateTime = (v) => {
   const d = new Date(typeof v === "number" ? v : Date.parse(v));
   if (Number.isNaN(d.getTime())) return "";
@@ -193,7 +194,7 @@ function KotTicket({ order, now, slaMin }) {
       {/* Header */}
       <div style={{ padding: "16px 18px 12px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 8 }}>
-          <span data-testid={`kot-number-${order.kot}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: 18, fontWeight: 600, color: BLUE, whiteSpace: "nowrap" }}>KOT #{order.kot}</span>
+          <span data-testid={`kot-number-${order.kot}`} style={{ fontFamily: "'Poppins', 'Inter', sans-serif", fontSize: 18, fontWeight: 600, color: BLUE, whiteSpace: "nowrap" }}>KOT #{order.kot}</span>
           <span data-testid={`kot-type-${order.kot}`} style={{ padding: "3px 12px", borderRadius: 999, fontSize: 11.5, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase", color: typeColor, background: tint(typeColor, 0.12), border: `1px solid ${tint(typeColor, 0.3)}` }}>{type}</span>
           <span style={{ justifySelf: "end", fontSize: 16, fontWeight: 500, color: "#343A40", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>{order.refNo ? `Order #${order.refNo}` : ""}</span>
         </div>
@@ -457,7 +458,7 @@ export function KotTicketBoard({ stations = [], stationFilter = "all", onStation
         <div data-testid="kds-cards-scroll" style={{ flex: 1, minWidth: 0, minHeight: 0, overflowY: "auto", padding: "0 16px 16px 0" }}>
           {shown.length === 0 ? (
             <div style={{ padding: "80px 20px", display: "flex", flexDirection: "column", alignItems: "center", color: "#9ca3af" }}>
-              <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v4a2 2 0 0 0 0 4v4a2 2 0 0 1 0 4H4v-4a2 2 0 0 0 0-4V4z" /><line x1="9" y1="8.5" x2="15" y2="8.5" /><line x1="9" y1="12" x2="15" y2="12" /><line x1="9" y1="15.5" x2="13" y2="15.5" /></svg>
+              <Ticket size={72} color="#d1d5db" strokeWidth={1.2} />
               <div style={{ marginTop: 16, fontSize: 17, fontWeight: 600, color: "#6b7280" }}>Koi KOT nahi hai</div>
             </div>
           ) : (
@@ -496,10 +497,7 @@ export function KotTicketBoard({ stations = [], stationFilter = "all", onStation
           const c = online ? "#2F9E44" : "#E8590C";
           return (
             <span data-testid="kds-footer-net" style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 30, padding: "0 10px", borderRadius: 6, background: online ? "#EBFBEE" : "#FFF4E6", color: c, fontSize: 12.5, fontWeight: 700 }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><line x1="12" y1="20" x2="12.01" y2="20" />
-                {online ? null : <line x1="2" y1="2" x2="22" y2="22" />}
-              </svg>
+              {online ? <Wifi size={16} color={c} strokeWidth={2.2} /> : <WifiOff size={16} color={c} strokeWidth={2.2} />}
               {online ? "Online" : "Offline"}
             </span>
           );

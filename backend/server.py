@@ -1525,8 +1525,14 @@ _kds_last_heartbeat: dict = {}
 async def _send_kds_heartbeat(device_id: str) -> None:
     try:
         async with httpx.AsyncClient(timeout=10) as http:
-            await http.post(f"{BILLING_API_BASE_URL}/api/v1/kds/heartbeat", json={"device_id": device_id})
-    except httpx.HTTPError:
+            res = await http.post(f"{BILLING_API_BASE_URL}/api/v1/kds/heartbeat", json={"device_id": device_id})
+        if res.status_code >= 400:
+            # 2026-12-23: a refused heartbeat used to vanish → POS saw the KDS "offline" with no trace anywhere
+            logging.warning("KDS heartbeat refused by billing: HTTP %s %s (device %s, billing %s)",
+                            res.status_code, res.text[:200], device_id[:8], BILLING_API_BASE_URL)
+            _kds_last_heartbeat.pop(device_id, None)
+    except httpx.HTTPError as e:
+        logging.warning("KDS heartbeat could not reach billing %s: %s", BILLING_API_BASE_URL, e)
         _kds_last_heartbeat.pop(device_id, None)  # retry on the next request
 
 

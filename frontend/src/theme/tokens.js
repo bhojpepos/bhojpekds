@@ -373,7 +373,7 @@ export const dark = {
 }
 
 export const typography = {
-  "fontFamily": "Inter",
+  "fontFamily": "Poppins, Inter, sans-serif",
   "fontFamilyFallback": "-apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif",
   "size": {
     "xs": 11,
